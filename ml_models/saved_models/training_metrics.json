@@ -1,0 +1,49 @@
+{
+  "persona_classifier": {
+    "accuracy": 0.9357534604335336,
+    "precision": 0.9446783128169941,
+    "recall": 0.9357534604335336,
+    "f1_score": 0.9386309922390002,
+    "classes": [
+      "balanced",
+      "budget_conscious",
+      "cautious_saver",
+      "impulsive_spender",
+      "social_spender"
+    ]
+  },
+  "overspending_predictor": {
+    "accuracy": 0.9952398983069184,
+    "precision": 0.9898059848733969,
+    "recall": 0.9814150635800456,
+    "f1_score": 0.9855926653569089
+  },
+  "anomaly_detector": {
+    "detected_anomalies": 1849,
+    "detection_rate": 0.020003461929593007
+  },
+  "trend_analyzer": {
+    "accuracy": 0.7565733672603902,
+    "precision": 0.7079510703363915,
+    "recall": 0.8282647584973166,
+    "f1_score": 0.763396537510305
+  },
+  "bias_detector": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "top_features": {
+      "is_round_number": 0.348034837471203,
+      "hour": 0.2128086063431362,
+      "amount_deviation": 0.18996475977528193,
+      "is_impulse": 0.09687008061601951,
+      "amount": 0.05868552757477394
+    }
+  },
+  "discipline_scorer": {
+    "mae": 0.01731904414989867,
+    "rmse": 0.1726951477648314,
+    "r2_score": 0.9989811699154969
+  }
+}

@@ -163,7 +163,7 @@ This is an academic project for educational purposes.
 
 ## 👥 Contributors
 
-*Project developed by [Your Name/Team]*
+*Project developed by Aryan and team*
 
 ---
 

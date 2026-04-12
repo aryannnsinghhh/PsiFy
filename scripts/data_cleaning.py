@@ -206,7 +206,12 @@ class DataCleaner:
             "essential_ratio": "% of essential spending",
             "weekend_spending_ratio": "% spent on weekends",
             "evening_spending_ratio": "% spent in evening",
-            "merchant_frequency": "How often this merchant is used"
+            "merchant_frequency": "How often this merchant is used",
+            "non_essential_spend_7d_avg": "7-day rolling avg of non-essential spending",
+            "non_essential_spend_14d_avg": "14-day rolling avg of non-essential spending",
+            "amount_x_impulse": "Interaction: amount multiplied by impulse flag",
+            "hour_x_category": "Interaction: hour crossed with category encoding",
+            "zscore_x_rolling": "Interaction: amount z-score against 7-day non-essential rolling average"
         }
         
         logger.info("="*80)
@@ -222,7 +227,7 @@ class DataCleaner:
             "Aggregated (4)": list(unified_params.keys())[22:26],
             "User Profile (4)": list(unified_params.keys())[26:30],
             "Anomaly (2)": list(unified_params.keys())[30:32],
-            "Derived (4)": list(unified_params.keys())[32:36]
+            "Derived (9)": list(unified_params.keys())[32:41]
         }
         
         for group_name, params in groups.items():
@@ -515,9 +520,37 @@ class DataCleaner:
         merchant_freq = df.groupby(['user_id', 'merchant']).size().reset_index(name='merchant_frequency')
         df = df.merge(merchant_freq, on=['user_id', 'merchant'], how='left')
         df['merchant_frequency'] = df['merchant_frequency'].fillna(1)
+
+        # Rolling non-essential spending behavior (causal, user-wise, time-windowed).
+        logger.info("📉 Computing rolling non-essential spending features...")
+        df['non_essential_spend'] = df['amount'] * (1 - df['is_essential'].fillna(0))
+
+        rolling_frames = []
+        for _, user_df in df.groupby('user_id', sort=False):
+            user_df = user_df.sort_values('date').copy()
+            user_df = user_df.set_index('date')
+            user_df['non_essential_spend_7d_avg'] = user_df['non_essential_spend'].rolling('7D', min_periods=1).mean()
+            user_df['non_essential_spend_14d_avg'] = user_df['non_essential_spend'].rolling('14D', min_periods=1).mean()
+            rolling_frames.append(user_df.reset_index())
+
+        if rolling_frames:
+            df = pd.concat(rolling_frames, ignore_index=True)
+        df['non_essential_spend_7d_avg'] = df['non_essential_spend_7d_avg'].fillna(0)
+        df['non_essential_spend_14d_avg'] = df['non_essential_spend_14d_avg'].fillna(0)
+
+        # High-impact behavioral crosses.
+        logger.info("🧩 Computing behavioral feature crosses...")
+        df['amount_x_impulse'] = df['amount'] * df['is_impulse'].fillna(0)
+
+        category_code = pd.factorize(df['category'].fillna('unknown'))[0].astype(float) + 1.0
+        df['hour_x_category'] = df['hour'].astype(float) * category_code
+
+        rolling_baseline = df['non_essential_spend_7d_avg'].abs() + 1.0
+        df['zscore_x_rolling'] = df['amount_zscore'] * (df['amount'] / rolling_baseline)
+        df['zscore_x_rolling'] = df['zscore_x_rolling'].replace([np.inf, -np.inf], 0).fillna(0)
         
         # Clean up temporary columns
-        df = df.drop(columns=['is_essential_total', 'amount_total', 'is_weekend_total', 'total_count'], errors='ignore')
+        df = df.drop(columns=['is_essential_total', 'amount_total', 'is_weekend_total', 'total_count', 'non_essential_spend'], errors='ignore')
         
         self.unified_data = df
         

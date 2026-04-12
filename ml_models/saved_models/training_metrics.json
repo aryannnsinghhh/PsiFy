@@ -1,9 +1,10 @@
 {
   "persona_classifier": {
-    "accuracy": 0.9357534604335336,
-    "precision": 0.9446783128169941,
-    "recall": 0.9357534604335336,
-    "f1_score": 0.9386309922390002,
+    "accuracy": 0.8439396566672447,
+    "precision": 0.9001578785159269,
+    "recall": 0.8439396566672447,
+    "f1_score": 0.8659417790304147,
+    "balanced_accuracy": 0.706604573709639,
     "classes": [
       "balanced",
       "budget_conscious",
@@ -13,37 +14,149 @@
     ]
   },
   "overspending_predictor": {
-    "accuracy": 0.9952398983069184,
-    "precision": 0.9898059848733969,
-    "recall": 0.9814150635800456,
-    "f1_score": 0.9855926653569089
+    "accuracy": 0.7132771578228194,
+    "precision": 0.5862068965517241,
+    "recall": 0.040031397174254316,
+    "f1_score": 0.07494489346069066,
+    "balanced_accuracy": 0.5142409151415064,
+    "roc_auc": 0.5781570050097481,
+    "pr_auc": 0.3681097025259832,
+    "best_cv_accuracy": 0.40864053181004695,
+    "best_params": {
+      "classifier__n_estimators": 180,
+      "classifier__min_samples_split": 5,
+      "classifier__min_samples_leaf": 4,
+      "classifier__max_depth": 16
+    },
+    "best_threshold": 0.6399999999999997,
+    "threshold_guardrail_applied": true,
+    "selected_strategy": "rf_balanced_no_smote",
+    "strategy_results": {
+      "rf_balanced_no_smote": {
+        "accuracy": 0.7132771578228194,
+        "f1_score": 0.07494489346069066,
+        "balanced_accuracy": 0.5142409151415064,
+        "best_cv_accuracy": 0.40864053181004695,
+        "best_params": {
+          "classifier__n_estimators": 180,
+          "classifier__min_samples_split": 5,
+          "classifier__min_samples_leaf": 4,
+          "classifier__max_depth": 16
+        },
+        "threshold": 0.6399999999999997
+      },
+      "rf_balanced_smote": {
+        "accuracy": 0.7100888180368936,
+        "f1_score": 0.0673992673992674,
+        "balanced_accuracy": 0.5108348958892064,
+        "best_cv_accuracy": 0.43010796749026703,
+        "best_params": {
+          "classifier__n_estimators": 120,
+          "classifier__min_samples_split": 5,
+          "classifier__min_samples_leaf": 4,
+          "classifier__max_depth": null
+        },
+        "threshold": 0.5899999999999997
+      }
+    }
   },
   "anomaly_detector": {
     "detected_anomalies": 1849,
-    "detection_rate": 0.020003461929593007
+    "detection_rate": 0.020009523191134776
   },
   "trend_analyzer": {
-    "accuracy": 0.7565733672603902,
-    "precision": 0.7079510703363915,
-    "recall": 0.8282647584973166,
-    "f1_score": 0.763396537510305
+    "accuracy": 0.7540288379983037,
+    "precision": 0.7375231053604436,
+    "recall": 0.7294332723948812,
+    "f1_score": 0.7334558823529411,
+    "balanced_accuracy": 0.7523748640455419,
+    "roc_auc": 0.8232895772105615,
+    "pr_auc": 0.7970904495922128,
+    "best_threshold": 0.6399999999999997,
+    "target": "next_month_spend_gt_3pct"
   },
   "bias_detector": {
-    "accuracy": 1.0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1_score": 1.0,
+    "accuracy": 0.7157822819403324,
+    "precision": 0.4423076923076923,
+    "recall": 0.0372168284789644,
+    "f1_score": 0.06865671641791045,
+    "balanced_accuracy": 0.5094166551269624,
+    "roc_auc": 0.5841629098518302,
+    "pr_auc": 0.35472393991685186,
     "top_features": {
-      "is_round_number": 0.348034837471203,
-      "hour": 0.2128086063431362,
-      "amount_deviation": 0.18996475977528193,
-      "is_impulse": 0.09687008061601951,
-      "amount": 0.05868552757477394
+      "is_round_number": 0.10492384076156254,
+      "day": 0.10271469681971859,
+      "zscore_x_rolling": 0.10063686729491161,
+      "amount": 0.090381180233188,
+      "time_since_last": 0.08550235424526445
+    },
+    "best_cv_accuracy": 0.7062642706682705,
+    "best_params": {
+      "classifier__n_estimators": 260,
+      "classifier__min_samples_split": 20,
+      "classifier__min_samples_leaf": 1,
+      "classifier__max_depth": 16
+    },
+    "best_threshold": 0.5099999999999998,
+    "threshold_guardrail_applied": true,
+    "selected_strategy": "rf_plain_no_smote",
+    "strategy_results": {
+      "rf_balanced_no_smote": {
+        "accuracy": 0.7144158506035072,
+        "f1_score": 0.09393063583815028,
+        "balanced_accuracy": 0.5131407741346504,
+        "best_cv_accuracy": 0.6609920795510974,
+        "best_params": {
+          "classifier__n_estimators": 180,
+          "classifier__min_samples_split": 5,
+          "classifier__min_samples_leaf": 4,
+          "classifier__max_depth": 16
+        },
+        "threshold": 0.6299999999999997
+      },
+      "rf_balanced_smote": {
+        "accuracy": 0.7123662035982692,
+        "f1_score": 0.07200587803085966,
+        "balanced_accuracy": 0.5077776324629832,
+        "best_cv_accuracy": 0.6880972992941189,
+        "best_params": {
+          "classifier__n_estimators": 180,
+          "classifier__min_samples_split": 20,
+          "classifier__min_samples_leaf": 1,
+          "classifier__max_depth": null
+        },
+        "threshold": 0.5899999999999997
+      },
+      "rf_plain_no_smote": {
+        "accuracy": 0.7157822819403324,
+        "f1_score": 0.06865671641791045,
+        "balanced_accuracy": 0.5094166551269624,
+        "best_cv_accuracy": 0.7062642706682705,
+        "best_params": {
+          "classifier__n_estimators": 260,
+          "classifier__min_samples_split": 20,
+          "classifier__min_samples_leaf": 1,
+          "classifier__max_depth": 16
+        },
+        "threshold": 0.5099999999999998
+      }
     }
   },
   "discipline_scorer": {
-    "mae": 0.01731904414989867,
-    "rmse": 0.1726951477648314,
-    "r2_score": 0.9989811699154969
+    "accuracy": 0.8918241858346618,
+    "precision": 0.8345381526104417,
+    "recall": 0.9705744978981784,
+    "f1_score": 0.8974303606132584,
+    "balanced_accuracy": 0.8937316933935336,
+    "roc_auc": 0.916660854221807,
+    "pr_auc": 0.8631626382963307,
+    "target": "discipline_drop_gt_10_points_in_next_7d",
+    "best_cv_balanced_accuracy": 0.8472481999542589,
+    "best_params": {
+      "classifier__n_estimators": 120,
+      "classifier__min_samples_split": 5,
+      "classifier__min_samples_leaf": 4,
+      "classifier__max_depth": 12
+    }
   }
 }

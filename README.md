@@ -1,170 +1,227 @@
-# PsyFi - AI-Powered Behavioral Finance Coach
+# PsyFi - Intelligent Behavioral Finance Coach
 
-## 🎯 Project Overview
-PsyFi is an intelligent financial coaching system that leverages Machine Learning to analyze spending behavior, detect cognitive biases, and provide personalized financial guidance. Built with a focus on behavioral finance principles, it helps users improve their financial discipline through data-driven insights.
+PsyFi is a behavioral finance platform that combines machine learning models with lightweight AI explanations to detect risky spending behavior, identify bias patterns, and support better financial discipline.
 
-## 🚀 Core Features
+## Current Status (April 2026)
 
-### Machine Learning Models (90% of Intelligence)
-1. **Spending Persona Classifier** - Identifies user spending patterns and personality types
-2. **Overspending Risk Predictor** - Forecasts likelihood of budget overruns
-3. **Anomaly Detector** - Identifies unusual spending behavior
-4. **Trend Analyzer** - Analyzes spending patterns over time
-5. **Bias Pattern Detector** - Identifies cognitive biases in financial decisions
-6. **Financial Discipline Scorer** - Generates composite health score
+- Core data pipeline is implemented: collection/generation, cleaning, feature engineering.
+- Classical ML training pipeline is implemented (6 models).
+- Hybrid sequence model pipeline is implemented (Spiral LSTM training and threshold tuning).
+- FastAPI service is running with health endpoints and docs.
+- Prediction routers/services are scaffolded but not yet implemented.
 
-### Behavioral Biases Detected
-- **Loss Aversion** - Disproportionate fear of financial losses
-- **Present Bias** - Preference for immediate gratification
-- **Mental Accounting** - Inconsistent treatment of money
-- **Anchoring Bias** - Over-reliance on reference prices
-- **Confirmation Bias** - Seeking validating information
+## Core ML Capabilities
 
-### AI Integration (10% - Support Only)
-- Gemini API for human-readable nudge generation
-- Natural language explanations of ML predictions
+### Classical Models
+1. Spending persona classifier
+2. Overspending risk predictor
+3. Anomaly detector
+4. Trend analyzer
+5. Bias pattern detector
+6. Financial discipline risk scorer
 
-## 🏗️ Technology Stack
+### Sequence Model
+7. Hybrid Spiral LSTM for spending spiral risk detection
+
+### Behavioral Signals Used
+- Loss aversion
+- Present bias
+- Mental accounting
+- Anchoring bias
+- Confirmation bias
+
+## Technology Stack
 
 ### Backend
-- **Framework**: FastAPI (Modern, fast, auto-documented)
-- **Database**: SQLite (Lightweight, zero-config)
-- **ORM**: SQLAlchemy
+- FastAPI
+- SQLAlchemy
+- SQLite
 
 ### Machine Learning
-- **Core**: scikit-learn, pandas, numpy
-- **Models**: Random Forest, Isolation Forest, K-Means, Time Series Analysis
-- **Optimization**: Optimized for 8GB RAM systems
+- pandas, numpy, scikit-learn, imbalanced-learn
+- PyTorch (hybrid LSTM)
+- joblib
 
-### AI
-- **API**: Google Gemini (Minimal usage for text generation)
+### Data and Utilities
+- requests, kaggle, faker
+- loguru
 
-## 📁 Project Structure
+### AI (Support Layer)
+- Google Gemini API (text explanation only)
 
-```
+## Project Structure
+
+```text
 PsyFi/
-├── app/                          # FastAPI application
-│   ├── main.py                   # Application entry point
-│   ├── config.py                 # Configuration management
-│   ├── database.py               # Database connection
-│   ├── models/                   # SQLAlchemy models
-│   ├── routers/                  # API endpoints
-│   ├── services/                 # Business logic
-│   └── schemas/                  # Pydantic schemas
-├── data/                         # Data storage
-│   ├── raw/                      # Raw datasets
-│   ├── processed/                # Cleaned data
-│   └── demo/                     # Demo data for testing
-├── ml_models/                    # Machine Learning
-│   ├── training/                 # Model training scripts
-│   ├── saved_models/             # Trained model files
-│   ├── evaluation/               # Model metrics
-│   └── preprocessing/            # Data preprocessing
-├── scripts/                      # Utility scripts
-│   ├── data_collection.py        # Fetch datasets
-│   ├── data_cleaning.py          # Clean and prepare data
-│   └── synthetic_data.py         # Generate synthetic data
-├── tests/                        # Test suite
-│   ├── test_models.py            # ML model tests
-│   ├── test_api.py               # API endpoint tests
-│   └── test_services.py          # Service tests
-├── docs/                         # Documentation
-├── requirements.txt              # Dependencies
-├── .env.example                  # Environment template
-└── README.md                     # This file
+|-- app/
+|   |-- main.py
+|   |-- config.py
+|   |-- database.py
+|   |-- models/
+|   |   |-- database_models.py
+|   |-- routers/              # currently empty scaffold
+|   |-- services/             # currently empty scaffold
+|   `-- schemas/              # currently empty scaffold
+|-- data/
+|   |-- raw/
+|   |-- processed/
+|   `-- demo/
+|-- ml_models/
+|   |-- training/
+|   |   `-- hybrid_lstm.py
+|   |-- saved_models/
+|   |-- evaluation/
+|   `-- preprocessing/
+|-- scripts/
+|   |-- init_database.py
+|   |-- data_collection.py
+|   |-- download_datasets.py
+|   |-- synthetic_data.py
+|   |-- data_cleaning.py
+|   |-- train_models.py
+|   `-- train_spiral_lstm.py
+|-- requirements.txt
+|-- .env.example
+|-- CHANGES.md
+|-- PROJECT_UNDERSTANDING.md
+`-- README.md
 ```
 
-## 🔧 Setup Instructions
+## Setup (Windows PowerShell)
 
 ### Prerequisites
 - Python 3.9+
-- 8GB RAM minimum
-- pip package manager
+- pip
+- 8 GB RAM recommended
 
 ### Installation
 
-1. **Clone/Navigate to project**
-```bash
+1. Navigate to project
+
+```powershell
 cd c:\Users\batma\OneDrive\Desktop\PsyFi
 ```
 
-2. **Create virtual environment**
-```bash
+2. Create and activate virtual environment
+
+```powershell
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 ```
 
-3. **Install dependencies**
-```bash
+3. Install dependencies
+
+```powershell
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-4. **Configure environment**
-```bash
-copy .env.example .env
-# Edit .env with your API keys
+4. Configure environment variables
+
+```powershell
+Copy-Item .env.example .env
 ```
 
-5. **Initialize database**
-```bash
-python scripts/init_database.py
+5. Initialize database
+
+```powershell
+python scripts\init_database.py
 ```
 
-6. **Run data collection & training**
-```bash
-python scripts/data_collection.py
-python scripts/data_cleaning.py
-python ml_models/training/train_all_models.py
+## Data Preparation and Training
+
+Run these steps in order after environment setup.
+
+1. Optional: auto-download missing public datasets
+
+```powershell
+python scripts\download_datasets.py
 ```
 
-7. **Start the server**
-```bash
+2. Optional: inspect configured datasets
+
+```powershell
+python scripts\data_collection.py
+```
+
+3. Generate synthetic data
+
+```powershell
+python scripts\synthetic_data.py
+```
+
+4. Clean and unify datasets
+
+```powershell
+python scripts\data_cleaning.py
+```
+
+5. Train classical models
+
+```powershell
+python scripts\train_models.py
+```
+
+6. Train/tune Spiral LSTM
+
+```powershell
+python scripts\train_spiral_lstm.py
+```
+
+## Saved Model Artifacts
+
+Training generates artifacts in ml_models/saved_models, including:
+
+- persona_classifier.joblib
+- overspending_predictor.joblib
+- anomaly_detector.joblib
+- trend_analyzer.joblib
+- bias_detector.joblib
+- discipline_scorer.joblib
+- spiral_lstm.pt
+- spiral_lstm_meta.joblib
+- training_metrics.json
+- spiral_lstm_metrics.json
+
+## Run the API
+
+```powershell
 uvicorn app.main:app --reload
 ```
 
-8. **Access API documentation**
+Available endpoints:
+
+- http://localhost:8000/
+- http://localhost:8000/health
+- http://localhost:8000/docs
+- http://localhost:8000/redoc
+
+## Testing
+
+No committed tests directory is currently present in this workspace.
+
+- Running pytest now will report no discovered tests.
+- Add tests under a tests/ folder before using coverage gates in CI.
+
+## Troubleshooting
+
+If you get ModuleNotFoundError for fastapi, uvicorn, faker, or kaggle:
+
+```powershell
+python -m pip install -r requirements.txt
+python -c "import fastapi, uvicorn, faker, kaggle; print('deps_ok')"
 ```
-http://localhost:8000/docs
+
+If PowerShell blocks activation scripts, run PowerShell as admin once:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
 
-## 📊 Dataset Information
+## License
 
-**Target Size**: 50K-80K rows (optimized for 8GB RAM)
-**Sources**: Real financial datasets + synthetic data
-**Parameters**: 7-10 key features for ML training
+Academic project for educational purposes.
 
-*Detailed dataset information will be updated after collection phase*
+## Contributors
 
-## 🧪 Testing
-
-```bash
-# Run all tests
-pytest
-
-# Run with coverage
-pytest --cov=app --cov-report=html
-```
-
-## 📚 API Documentation
-
-Once running, interactive API documentation available at:
-- Swagger UI: `http://localhost:8000/docs`
-- ReDoc: `http://localhost:8000/redoc`
-
-## 🎓 Academic Project Details
-
-**Developed as**: Final Year Project
-**Goal**: Demonstrate advanced ML, behavioral finance, and software engineering skills
-**Focus**: Maximum ML implementation, minimal AI dependency
-
-## 📝 License
-
-This is an academic project for educational purposes.
-
-## 👥 Contributors
-
-*Project developed by Aryan and team*
-
----
-
-**Status**: 🚧 Under Development - Phase 1 Complete
+Project developed by Aryan and team.

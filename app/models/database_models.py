@@ -30,6 +30,8 @@ class User(Base):
     transactions = relationship("Transaction", back_populates="user", cascade="all, delete-orphan")
     predictions = relationship("Prediction", back_populates="user", cascade="all, delete-orphan")
     bias_detections = relationship("BiasDetection", back_populates="user", cascade="all, delete-orphan")
+    processed_transactions = relationship("ProcessedTransaction", back_populates="user", cascade="all, delete-orphan")
+    nudges = relationship("NudgeLog", back_populates="user", cascade="all, delete-orphan")
 
 
 class Transaction(Base):
@@ -59,6 +61,7 @@ class Transaction(Base):
     
     # Relationships
     user = relationship("User", back_populates="transactions")
+    processed_rows = relationship("ProcessedTransaction", back_populates="source_transaction", cascade="all, delete-orphan")
 
 
 class Prediction(Base):
@@ -153,3 +156,58 @@ class SpendingPersona(Base):
     # Timestamps
     identified_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), onupdate=func.now())
+
+
+class ProcessedTransaction(Base):
+    """Processed transaction feature snapshot used by inference/reporting."""
+    __tablename__ = "processed_transactions"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    source_transaction_id = Column(Integer, ForeignKey("transactions.id"), nullable=True, index=True)
+    processed_features = Column(JSON, nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+    user = relationship("User", back_populates="processed_transactions")
+    source_transaction = relationship("Transaction", back_populates="processed_rows")
+
+
+class NudgeLog(Base):
+    """Stores quick nudges and report nudges for user history and summaries."""
+    __tablename__ = "nudge_logs"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    tone = Column(String(50), nullable=False)
+    nudge_text = Column(Text, nullable=False)
+    risk_score = Column(Float, default=0.0)
+    source = Column(String(30), default="quick")
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+    user = relationship("User", back_populates="nudges")
+
+
+class FrictionChallenge(Base):
+    """Intervention challenge lifecycle (e.g., wait-24-hours commitment)."""
+    __tablename__ = "friction_challenges"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    transaction_id = Column(Integer, ForeignKey("transactions.id"), nullable=True, index=True)
+
+    challenge_type = Column(String(30), default="wait_24h", nullable=False)
+    status = Column(String(30), default="pending", nullable=False, index=True)
+
+    amount = Column(Float, nullable=False)
+    category = Column(String(50), nullable=False, index=True)
+    merchant = Column(String(100), nullable=True, index=True)
+
+    discipline_bonus = Column(Integer, default=0)
+    details = Column(JSON, nullable=True)
+
+    started_at = Column(DateTime(timezone=True), server_default=func.now(), index=True)
+    expires_at = Column(DateTime(timezone=True), nullable=False, index=True)
+    resolved_at = Column(DateTime(timezone=True), nullable=True)
+
+    user = relationship("User")
+    transaction = relationship("Transaction")

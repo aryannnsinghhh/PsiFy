@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PsyFi User Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #142122;
+      --muted: #567072;
+      --line: #d4e1df;
+      --paper: #ffffffd9;
+      --bg-a: #f7efe2;
+      --bg-b: #dcefe8;
+      --brand: #0f766e;
+      --accent: #f97316;
+      --ok: #10b981;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 500px at -5% -5%, #ffd9ba 0%, transparent 60%),
+        radial-gradient(1000px 480px at 105% 20%, #c7ece3 0%, transparent 55%),
+        linear-gradient(155deg, var(--bg-a), var(--bg-b));
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 8px 28px #00271e14;
+      padding: 16px;
+      backdrop-filter: blur(6px);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    .header p {
+      margin: 3px 0 0;
+      color: var(--muted);
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin: 0 0 4px;
+    }
+
+    input, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.94rem;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px #0f766e1f;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      font-weight: 700;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-ghost {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .btn-ghost.is-active {
+      background: #e8fbf6;
+      border-color: #9ad7c9;
+      color: #0b5e57;
+    }
+    .btn-row-delete {
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 6px 10px;
+      background: #fff3f3;
+      color: #b91c1c;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .btn-row-delete:hover {
+      background: #ffe4e4;
+    }
+    .btn-challenge {
+      background: linear-gradient(135deg, #ef4444, #f97316);
+      color: #fff;
+      box-shadow: 0 8px 24px #ef444455;
+    }
+    .btn-deemphasized {
+      opacity: 0.38;
+      filter: saturate(0.65);
+    }
+
+    .status {
+      margin-top: 8px;
+      min-height: 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .hidden { display: none; }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      background: #fff;
+      margin-top: 10px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .badge {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: #fff;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .nudge {
+      margin-top: 10px;
+      border: 1px solid #b9e4d8;
+      border-radius: 12px;
+      background: #f4fffb;
+      padding: 12px;
+      line-height: 1.45;
+    }
+
+    .table-wrap {
+      max-height: 290px;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 8px;
+      border-bottom: 1px solid #e8efee;
+      white-space: nowrap;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: #f8fcfb;
+      color: var(--muted);
+    }
+
+    pre {
+      background: #101d1c;
+      color: #dcfffa;
+      border-radius: 12px;
+      padding: 10px;
+      max-height: 220px;
+      overflow: auto;
+      font-size: 0.77rem;
+      margin-top: 10px;
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    @media (max-width: 980px) {
+      .split, .grid-3, .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="card header">
+      <div>
+        <h1>PsyFi User Portal</h1>
+        <p>Sign in, view your spending history, add a transaction, get instant advice, and generate a clear spending summary.</p>
+      </div>
+      <div class="chip" id="userChip">Not logged in</div>
+    </section>
+
+    <section class="card hidden" id="loginCard">
+      <h2 style="margin: 0 0 6px;">Sign Up and Login</h2>
+      <p style="margin: 0; color: var(--muted);">Create your account once in Sign Up. After that, use Login only.</p>
+
+      <div class="grid" style="margin-top: 12px;">
+        <div class="metric" style="margin-top: 0;">
+          <strong>Login</strong>
+          <div class="grid" style="margin-top: 10px;">
+            <div>
+              <label for="loginUsername">Username</label>
+              <input id="loginUsername" placeholder="user_2048" />
+            </div>
+            <div>
+              <label for="loginEmail">Email (optional)</label>
+              <input id="loginEmail" placeholder="user@example.com" />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn-primary" id="loginBtn" type="button">Login</button>
+          </div>
+          <div class="status" id="loginStatus"></div>
+        </div>
+
+        <div class="metric" style="margin-top: 0;">
+          <strong>Sign Up</strong>
+          <div class="grid" style="margin-top: 10px;">
+            <div>
+              <label for="signupUsername">Username</label>
+              <input id="signupUsername" placeholder="new_user_2048" />
+            </div>
+            <div>
+              <label for="signupEmail">Email (optional)</label>
+              <input id="signupEmail" placeholder="new_user@example.com" />
+            </div>
+            <div>
+              <label for="signupIncome">Monthly Income</label>
+              <input id="signupIncome" type="number" min="0" step="0.01" placeholder="5000" />
+            </div>
+            <div>
+              <label for="signupBudget">Monthly Budget</label>
+              <input id="signupBudget" type="number" min="0" step="0.01" placeholder="3000" />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn-accent" id="signupBtn" type="button">Sign Up</button>
+          </div>
+          <div class="status" id="signupStatus"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card hidden" id="portalCard">
+      <div class="split">
+        <div>
+          <h2 style="margin: 0 0 6px;">Add a Transaction</h2>
+          <p style="margin: 0; color: var(--muted);">Enter the transaction details and choose the transaction date and time.</p>
+
+          <div class="grid" style="margin-top: 12px;">
+            <div>
+              <label for="amount">Amount</label>
+              <input id="amount" type="number" min="0.01" step="0.01" value="120.50" />
+            </div>
+            <div>
+              <label for="category">Category</label>
+              <select id="category">
+                <option value="food">Food</option>
+                <option value="shopping" selected>Shopping</option>
+                <option value="bills">Bills</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="transport">Transport</option>
+                <option value="health">Health</option>
+                <option value="education">Education</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="merchant">Merchant</label>
+              <input id="merchant" value="online_store" />
+            </div>
+            <div>
+              <label for="description">Description (optional)</label>
+              <input id="description" placeholder="Late night shoes" />
+            </div>
+            <div>
+              <label for="transactionTime">Transaction Time</label>
+              <input id="transactionTime" type="time" step="60" />
+            </div>
+            <div>
+              <label for="transactionDate">Transaction Date</label>
+              <input id="transactionDate" type="date" />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn-primary" id="adviceBtn" type="button">Get Instant Advice</button>
+            <button class="btn-ghost" id="saveOnlyBtn" type="button">Add Transaction</button>
+            <button class="btn-challenge hidden" id="waitChallengeBtn" type="button">Accept 24-Hour Challenge</button>
+          </div>
+          <div class="status" id="portalStatus"></div>
+          <div class="status" id="challengeStatus"></div>
+
+          <div class="metric">
+            <strong>How Instant Advice Works</strong>
+            <p style="margin: 8px 0 6px; color: var(--muted);">
+              Press <strong>Submit + Get Instant Advice</strong>, and the app saves this transaction, checks your past pattern,
+              and then gives you a plain-English message before you continue spending.
+            </p>
+            <pre style="margin-top: 8px;">
+Input Transaction
+      -> Save to Database
+          -> Load Last 1 Week Transactions
+          -> Add Current Transaction
+      -> Run Models
+      -> Show Instant Advice + Psychological Insight
+      -> If risk is high: offer Wait 24 Hours challenge
+            </pre>
+          </div>
+
+          <div class="metric">
+            <strong>Instant Advice</strong>
+            <div class="badges">
+              <span class="badge" id="riskBadge">Risk Level: -</span>
+              <span class="badge" id="personaBadge">Spending Style: -</span>
+              <span class="badge" id="biasBadge">Behavior Trigger: -</span>
+              <span class="badge" id="spiralBadge">Discipline Risk: -</span>
+              <span class="badge" id="toneBadge">Message Style: -</span>
+            </div>
+
+            <div class="metric" style="margin-top: 10px;">
+              <strong>Psychological Insight</strong>
+              <div id="metricExplainBox" style="margin-top: 8px; color: var(--muted);">
+                No insight yet. Get instant advice to see why this spending pattern is happening.
+              </div>
+            </div>
+
+            <details style="margin-top: 10px;">
+              <summary style="cursor: pointer; color: var(--muted);">Show developer JSON (advanced)</summary>
+              <pre id="rawBox">{}</pre>
+            </details>
+          </div>
+        </div>
+
+        <div>
+          <h2 style="margin: 0 0 6px;">History</h2>
+          <p style="margin: 0; color: var(--muted);">Your history appears here after you submit a transaction or request advice.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Category</th>
+                  <th>Merchant</th>
+                  <th>Bias Detected</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+
+          <div class="actions" style="margin-top: 10px; justify-content: flex-end;">
+            <button class="btn-danger" id="clearHistoryBtn" type="button">Delete History</button>
+          </div>
+          <div class="status" id="reportStatus"></div>
+
+          <div class="actions" style="margin-top: 8px;">
+            <button class="btn-ghost is-active" id="allHistoryBtn" type="button">All Transactions</button>
+            <button class="btn-ghost" id="weekHistoryBtn" type="button">Past Week Transactions</button>
+            <button class="btn-ghost" id="todayHistoryBtn" type="button">Today's Transactions</button>
+          </div>
+          <div class="status" id="historyScopeStatus">Showing: all transactions</div>
+
+          <div class="metric">
+            <strong>Your Spending Summary</strong>
+            <div id="reportSummary" style="margin-top: 8px; color: var(--muted);">No summary yet.</div>
+            <div class="nudge" id="generalNudgeBox">No weekly advice yet.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const state = {
+      userId: null,
+      username: null,
+      email: null,
+      historyScope: "all",
+      lastSavedFingerprint: null,
+      lastSavedTransactionId: null,
+      lastAdviceTransactionId: null,
+      historyRequestToken: 0,
+      reportRequestToken: 0
+    };
+
+    const userChip = document.getElementById("userChip");
+    const loginStatus = document.getElementById("loginStatus");
+    const signupStatus = document.getElementById("signupStatus");
+    const portalStatus = document.getElementById("portalStatus");
+
+    const loginCard = document.getElementById("loginCard");
+    const portalCard = document.getElementById("portalCard");
+
+    const historyBody = document.getElementById("historyBody");
+    const metricExplainBox = document.getElementById("metricExplainBox");
+    const rawBox = document.getElementById("rawBox");
+    const reportSummary = document.getElementById("reportSummary");
+    const generalNudgeBox = document.getElementById("generalNudgeBox");
+    const adviceBtn = document.getElementById("adviceBtn");
+    const saveOnlyBtn = document.getElementById("saveOnlyBtn");
+    const waitChallengeBtn = document.getElementById("waitChallengeBtn");
+    const reportStatus = document.getElementById("reportStatus");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+    const allHistoryBtn = document.getElementById("allHistoryBtn");
+    const weekHistoryBtn = document.getElementById("weekHistoryBtn");
+    const todayHistoryBtn = document.getElementById("todayHistoryBtn");
+    const historyScopeStatus = document.getElementById("historyScopeStatus");
+    const challengeStatus = document.getElementById("challengeStatus");
+
+    const riskBadge = document.getElementById("riskBadge");
+    const personaBadge = document.getElementById("personaBadge");
+    const biasBadge = document.getElementById("biasBadge");
+    const spiralBadge = document.getElementById("spiralBadge");
+    const toneBadge = document.getElementById("toneBadge");
+
+    function resetChallengeUi() {
+      waitChallengeBtn.classList.add("hidden");
+      waitChallengeBtn.disabled = false;
+      waitChallengeBtn.textContent = "Accept 24-Hour Challenge";
+      adviceBtn.classList.remove("btn-deemphasized");
+      setStatus(challengeStatus, "");
+    }
+
+    function setStatus(el, text, isError = false) {
+      el.textContent = text;
+      el.style.color = isError ? "#ef4444" : "#567072";
+    }
+
+    function toMoney(n) {
+      return `₹${Number(n || 0).toFixed(2)}`;
+    }
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function toSimpleWords(value) {
+      return String(value || "-").replace(/_/g, " ");
+    }
+
+    function toSimplePattern(value) {
+      const key = String(value || "balanced").toLowerCase();
+      const map = {
+        present_bias: "Right-Now Temptation",
+        mental_accounting: "The Bucket Trap",
+        anchoring_bias: "Price Anchor Pull",
+        loss_aversion: "Safety Fear",
+        confirmation_bias: "Comfort-Seek Loop",
+        balanced: "No behavioral triggers detected"
+      };
+      return map[key] || toSimpleWords(value);
+    }
+
+    function toSimpleStyle(value) {
+      const key = String(value || "unknown").toLowerCase();
+      const map = {
+        cautious_saver: "careful saver",
+        balanced_spender: "balanced spender",
+        impulsive_spender: "impulsive spender",
+        risk_averse: "low-risk spender",
+        risk_taker: "high-risk spender"
+      };
+      return map[key] || toSimpleWords(value);
+    }
+
+    function toSimpleTone(value) {
+      const key = String(value || "coach").toLowerCase();
+      const map = {
+        guardian: "guardian",
+        strategist: "strategist",
+        cheerleader: "cheerleader",
+        coach: "coach"
+      };
+      return map[key] || toSimpleWords(value);
+    }
+
+    function toRiskLevel(score) {
+      if (score >= 0.8) return "High";
+      if (score >= 0.6) return "Medium";
+      return "Low";
+    }
+
+    function toSimpleRiskDirection(value) {
+      const key = String(value || "stable").toLowerCase();
+      if (key === "improving") return "improving";
+      if (key === "worsening") return "getting riskier";
+      return "stable";
+    }
+
+    function toClampedUnit(value) {
+      const n = Number(value);
+      if (!Number.isFinite(n)) return 0;
+      return Math.min(1, Math.max(0, n));
+    }
+
+    function toPct(value) {
+      return Math.round(toClampedUnit(value) * 100);
+    }
+
+    function normalizeScope(scope) {
+      if (scope === "all") return "all";
+      if (scope === "today") return "today";
+      if (scope === "week") return "week";
+      return "all";
+    }
+
+    function getHistoryScopeLabel(scope) {
+      const normalized = normalizeScope(scope);
+      if (normalized === "today") return "today's transactions";
+      if (normalized === "week") return "past week transactions";
+      return "all transactions";
+    }
+
+    function getSummaryScopeLabel(scope) {
+      const normalized = normalizeScope(scope);
+      if (normalized === "today") return "Present Day";
+      if (normalized === "week") return "Past Week";
+      return "All Time";
+    }
+
+    function updateHistoryScopeButtons() {
+      const normalized = normalizeScope(state.historyScope);
+      allHistoryBtn.classList.toggle("is-active", normalized === "all");
+      weekHistoryBtn.classList.toggle("is-active", normalized === "week");
+      todayHistoryBtn.classList.toggle("is-active", normalized === "today");
+      historyScopeStatus.textContent = `Showing: ${getHistoryScopeLabel(normalized)}`;
+    }
+
+    function readPortalIdentityFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const userId = Number(params.get("user_id") || 0);
+      const username = String(params.get("username") || "").trim();
+      const email = String(params.get("email") || "").trim();
+
+      if (!Number.isFinite(userId) || userId <= 0 || !username) {
+        return null;
+      }
+
+      return {
+        userId,
+        username,
+        email: email || null
+      };
+    }
+
+    async function initializePortalFromQuery() {
+      const identity = readPortalIdentityFromUrl();
+      if (!identity) {
+        window.location.href = "/demo/login";
+        return;
+      }
+
+      state.userId = identity.userId;
+      state.username = identity.username;
+      state.email = identity.email;
+      state.lastSavedFingerprint = null;
+      state.lastSavedTransactionId = null;
+      state.lastAdviceTransactionId = null;
+
+      userChip.textContent = `Logged in: ${state.username} (ID ${state.userId})`;
+      loginCard.classList.add("hidden");
+      portalCard.classList.remove("hidden");
+      resetChallengeUi();
+
+      setStatus(portalStatus, "Loading your dashboard...");
+      await switchScopeAndRefresh(state.historyScope);
+    }
+
+    function buildMetricExplanation(report, rawMlData, savedToHistory = false) {
+      const raw = rawMlData || {};
+      const specialist = raw.specialist || {};
+      const history = raw.history || {};
+      const persistence = raw.persistence || {};
+
+      const finalRisk = toClampedUnit(report.risk_score || 0);
+      const overSpend = toClampedUnit(specialist.overspending_probability || 0);
+
+      const style = toSimpleStyle(specialist.persona || report.persona);
+      const pattern = toSimplePattern(report.primary_bias);
+
+      if (finalRisk <= 0.5) {
+        return `
+          <p style="margin: 0; line-height: 1.5;">
+            Your spending is currently aligned with your goals. No behavioral triggers detected.
+          </p>
+        `;
+      }
+
+      const similarCount = Number(history.similar_purchases_24h || 0);
+      const lookbackDays = Number(history.lookback_days || 7);
+      const hasSavedRecord = Boolean(persistence.transaction_id) || Boolean(savedToHistory);
+
+      const overspendPct = toPct(overSpend);
+      const riskText = `${toRiskLevel(finalRisk)} (${toPct(finalRisk)}/100)`;
+      const saveText = hasSavedRecord ? "Saved in history." : "Not confirmed in history yet.";
+
+      return `
+        <p style="margin: 0; line-height: 1.5;">
+          You are <strong>${overspendPct}% likely</strong> to overspend because this looks like your
+          <strong>${escapeHtml(pattern)}</strong> pattern. Your current risk is <strong>${riskText}</strong>,
+          and your spending style looks like <strong>${escapeHtml(style)}</strong>.
+          ${similarCount > 0 ? `You made ${similarCount} similar purchases in the last 24 hours.` : ""}
+          Analysis used behavior from the last ${lookbackDays} days. ${saveText}
+        </p>
+      `;
+    }
+
+    async function login() {
+      try {
+        const username = document.getElementById("loginUsername").value.trim();
+        const email = document.getElementById("loginEmail").value.trim();
+
+        if (!username) {
+          setStatus(loginStatus, "Username is required.", true);
+          return;
+        }
+
+        setStatus(loginStatus, "Signing in...");
+
+        const payload = {
+          username,
+          email: email || null
+        };
+
+        const response = await fetch("/api/v1/portal/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error(await response.text());
+        }
+
+        const data = await response.json();
+        state.userId = data.user_id;
+        state.username = data.username;
+        state.email = data.email;
+        state.lastSavedFingerprint = null;
+        state.lastSavedTransactionId = null;
+        state.lastAdviceTransactionId = null;
+        resetChallengeUi();
+
+        userChip.textContent = `Logged in: ${state.username} (ID ${state.userId})`;
+        loginCard.classList.add("hidden");
+        portalCard.classList.remove("hidden");
+        setStatus(loginStatus, data.message || "Logged in.");
+        setStatus(portalStatus, "Ready. History loads automatically.");
+
+        await loadHistory(state.historyScope);
+        await generateReport(state.historyScope);
+      } catch (error) {
+        setStatus(loginStatus, `Login failed: ${error.message}`, true);
+      }
+    }
+
+    async function switchScopeAndRefresh(scope) {
+      const normalized = normalizeScope(scope);
+      await loadHistory(normalized);
+      await generateReport(normalized);
+    }
+
+    async function signup() {
+      try {
+        const username = document.getElementById("signupUsername").value.trim();
+        const email = document.getElementById("signupEmail").value.trim();
+        const monthly_income = document.getElementById("signupIncome").value;
+        const monthly_budget = document.getElementById("signupBudget").value;
+
+        if (!username) {
+          setStatus(signupStatus, "Username is required.", true);
+          return;
+        }
+
+        setStatus(signupStatus, "Creating account...");
+
+        const payload = {
+          username,
+          email: email || null,
+          monthly_income: monthly_income ? Number(monthly_income) : null,
+          monthly_budget: monthly_budget ? Number(monthly_budget) : null
+        };
+
+        const response = await fetch("/api/v1/portal/signup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error(await response.text());
+        }
+
+        const data = await response.json();
+        setStatus(signupStatus, data.message || "Account created.");
+
+        document.getElementById("loginUsername").value = data.username || username;
+        document.getElementById("loginEmail").value = data.email || email;
+        setStatus(loginStatus, "Account ready. Click Login.");
+      } catch (error) {
+        setStatus(signupStatus, `Sign up failed: ${error.message}`, true);
+      }
+    }
+
+    async function loadHistory(scope = state.historyScope) {
+      if (!state.userId) return;
+      const requestToken = ++state.historyRequestToken;
+      try {
+        state.historyScope = normalizeScope(scope);
+        updateHistoryScopeButtons();
+
+        const scopeLabel = getHistoryScopeLabel(state.historyScope);
+        const limit = state.historyScope === "all" ? 200 : 100;
+        setStatus(portalStatus, `Loading ${scopeLabel}...`);
+        const response = await fetch(
+          `/api/v1/portal/${state.userId}/history?limit=${limit}&scope=${encodeURIComponent(state.historyScope)}`
+        );
+        if (!response.ok) throw new Error(await response.text());
+
+        const data = await response.json();
+        if (requestToken !== state.historyRequestToken) return;
+
+        historyBody.innerHTML = "";
+        const transactions = [...(data.transactions || [])].sort((a, b) => {
+          const at = String(a?.transaction_date || "");
+          const bt = String(b?.transaction_date || "");
+          if (at !== bt) return bt.localeCompare(at);
+          return Number(b?.id || 0) - Number(a?.id || 0);
+        });
+
+        if (!transactions.length) {
+          historyBody.innerHTML = "<tr><td colspan='6'>No transactions in this view.</td></tr>";
+        } else {
+          transactions.forEach((tx) => {
+            const biasLabel = tx.bias_detected ? toSimplePattern(tx.bias_detected) : "-";
+            const row = document.createElement("tr");
+            row.innerHTML = `
+              <td>${escapeHtml(formatTransactionDateTime(tx.transaction_date))}</td>
+              <td>${toMoney(tx.amount)}</td>
+              <td>${escapeHtml(toSimpleWords(tx.category))}</td>
+              <td>${escapeHtml(tx.merchant || "-")}</td>
+              <td>${biasLabel === "-" ? "-" : `<strong>${escapeHtml(biasLabel)}</strong>`}</td>
+            `;
+
+            const actionCell = document.createElement("td");
+            const deleteBtn = document.createElement("button");
+            deleteBtn.type = "button";
+            deleteBtn.className = "btn-row-delete";
+            deleteBtn.textContent = "Delete";
+            deleteBtn.addEventListener("click", () => deleteHistoryRow(Number(tx.id)));
+            actionCell.appendChild(deleteBtn);
+            row.appendChild(actionCell);
+
+            historyBody.appendChild(row);
+          });
+        }
+
+        setStatus(portalStatus, `${scopeLabel} loaded (${data.total_returned} transactions).`);
+      } catch (error) {
+        if (requestToken !== state.historyRequestToken) return;
+        setStatus(portalStatus, `History failed: ${error.message}`, true);
+      }
+    }
+
+    async function deleteHistoryRow(transactionId) {
+      if (!state.userId || !transactionId) return;
+
+      const approved = window.confirm("Delete this transaction row from history?");
+      if (!approved) return;
+
+      try {
+        setStatus(portalStatus, "Deleting selected transaction...");
+
+        const response = await fetch(`/api/v1/portal/${state.userId}/history/${transactionId}`, {
+          method: "DELETE"
+        });
+        if (!response.ok) throw new Error(await response.text());
+
+        const data = await response.json();
+
+        if (state.lastSavedTransactionId === transactionId) {
+          state.lastSavedTransactionId = null;
+        }
+        if (state.lastAdviceTransactionId === transactionId) {
+          state.lastAdviceTransactionId = null;
+          resetChallengeUi();
+        }
+
+        await loadHistory(state.historyScope);
+        setStatus(portalStatus, data.message || "Transaction deleted successfully.");
+      } catch (error) {
+        setStatus(portalStatus, `Delete failed: ${error.message}`, true);
+      }
+    }
+
+    function buildAnalyzePayload() {
+      const descriptionRaw = document.getElementById("description").value.trim();
+      return {
+        user_id: state.userId,
+        amount: Number(document.getElementById("amount").value),
+        category: document.getElementById("category").value,
+        merchant: document.getElementById("merchant").value,
+        description: descriptionRaw || null,
+        payment_method: "digital_wallet",
+        location: "unknown",
+        transaction_date: getTransactionInputDateTime(),
+        is_recurring: false,
+        is_essential: null
+      };
+    }
+
+    function getTransactionInputDateTime() {
+      const dateInput = document.getElementById("transactionDate");
+      const timeInput = document.getElementById("transactionTime");
+      const dateValue = String(dateInput?.value || "").trim();
+      const timeValue = String(timeInput?.value || "").trim();
+      if (!dateValue || !timeValue) {
+        throw new Error("Please enter both transaction date and transaction time.");
+      }
+
+      const parts = timeValue.split(":");
+      if (parts.length < 2) {
+        throw new Error("Please enter a valid transaction time.");
+      }
+
+      const hour = Number(parts[0]);
+      const minute = Number(parts[1]);
+      if (!Number.isFinite(hour) || !Number.isFinite(minute)) {
+        throw new Error("Please enter a valid transaction time.");
+      }
+
+      // Keep user-entered date/time exactly as local wall-clock time without timezone conversion.
+      return `${dateValue}T${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}:00`;
+    }
+
+    function formatTransactionDateTime(value) {
+      const text = String(value || "").trim();
+      const match = text.match(/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})(?::(\d{2}))?/);
+      if (match) {
+        const [, year, month, day, hh, mm, ss] = match;
+        return `${day}/${month}/${year}, ${hh}:${mm}:${ss || "00"}`;
+      }
+
+      const parsed = new Date(text);
+      if (!Number.isNaN(parsed.getTime())) {
+        return parsed.toLocaleString();
+      }
+
+      return text || "-";
+    }
+
+    function setDefaultTransactionDateTime() {
+      const dateInput = document.getElementById("transactionDate");
+      const timeInput = document.getElementById("transactionTime");
+      if (!dateInput || !timeInput) return;
+
+      const now = new Date();
+      if (!dateInput.value) {
+        const yyyy = String(now.getFullYear());
+        const mmDate = String(now.getMonth() + 1).padStart(2, "0");
+        const dd = String(now.getDate()).padStart(2, "0");
+        dateInput.value = `${yyyy}-${mmDate}-${dd}`;
+      }
+
+      if (timeInput.value) return;
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mmTime = String(now.getMinutes()).padStart(2, "0");
+      timeInput.value = `${hh}:${mmTime}`;
+    }
+
+    function buildPayloadFingerprint(payload) {
+      return JSON.stringify({
+        amount: Number(payload.amount || 0).toFixed(2),
+        category: String(payload.category || "").trim().toLowerCase(),
+        merchant: String(payload.merchant || "unknown").trim().toLowerCase(),
+        description: String(payload.description || "").trim().toLowerCase(),
+        transaction_date: String(payload.transaction_date || ""),
+        payment_method: String(payload.payment_method || "credit_card").trim().toLowerCase(),
+        location: String(payload.location || "unknown").trim().toLowerCase(),
+        is_recurring: Boolean(payload.is_recurring),
+        is_essential: payload.is_essential === null ? "auto" : Boolean(payload.is_essential)
+      });
+    }
+
+    async function saveTransaction() {
+      if (!state.userId) return;
+      try {
+        setStatus(portalStatus, "Submitting transaction...");
+        const payload = buildAnalyzePayload();
+        const response = await fetch("/api/v1/predict/save", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) throw new Error(await response.text());
+
+        const data = await response.json();
+        state.lastSavedFingerprint = buildPayloadFingerprint(payload);
+        state.lastSavedTransactionId = Number(data.transaction_id || 0) || null;
+        state.lastAdviceTransactionId = null;
+        resetChallengeUi();
+
+        setStatus(portalStatus, data.message || "Transaction submitted.");
+        await loadHistory(state.historyScope);
+      } catch (error) {
+        setStatus(portalStatus, `Save failed: ${error.message}`, true);
+      }
+    }
+
+    async function getInstantAdvice() {
+      if (!state.userId) return;
+      try {
+        const payload = buildAnalyzePayload();
+        const fingerprint = buildPayloadFingerprint(payload);
+        setStatus(portalStatus, "Submitting transaction...");
+        const saveResponse = await fetch("/api/v1/predict/save", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!saveResponse.ok) throw new Error(await saveResponse.text());
+        const saveData = await saveResponse.json();
+
+        let sourceTransactionId = Number(saveData.transaction_id || 0) || null;
+
+        state.lastSavedFingerprint = fingerprint;
+        state.lastSavedTransactionId = sourceTransactionId;
+        state.lastAdviceTransactionId = null;
+
+        if (!sourceTransactionId) {
+          throw new Error("Could not identify the saved transaction for advice.");
+        }
+
+        setStatus(portalStatus, "Creating instant advice...");
+
+        const response = await fetch(
+          `/api/v1/predict/analyze?persist=true&dedupe_latest_match=true&lookback_days=7&history_limit=2000&source_transaction_id=${encodeURIComponent(sourceTransactionId)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          }
+        );
+        if (!response.ok) throw new Error(await response.text());
+
+        const data = await response.json();
+        const report = data.behavioral_report || {};
+        const coaching = data.coaching || {};
+        const persistedTxId = Number(data?.raw_ml_data?.persistence?.transaction_id || sourceTransactionId || 0) || null;
+
+        state.lastSavedFingerprint = fingerprint;
+        state.lastSavedTransactionId = persistedTxId;
+        state.lastAdviceTransactionId = persistedTxId;
+
+        const riskScore = Number(report.risk_score || 0);
+        const simpleStyle = toSimpleStyle(report.persona);
+        const simplePattern = toSimplePattern(report.primary_bias);
+        const lowRiskAligned = riskScore <= 0.50;
+
+        const disciplineDelta = Number(data?.raw_ml_data?.specialist?.discipline_delta || 0);
+        const lstmDropSignal = Number(report.momentum || 0) > 0.08;
+        const disciplineDropRisk = disciplineDelta < -0.001 || lstmDropSignal;
+
+        riskBadge.textContent = `Risk Level: ${toRiskLevel(riskScore)} (${riskScore.toFixed(2)})`;
+        personaBadge.textContent = `Spending Style: ${simpleStyle}`;
+        biasBadge.textContent = lowRiskAligned
+          ? "Behavior Trigger: None detected"
+          : `Behavior Trigger: ${simplePattern}`;
+        spiralBadge.textContent = `Discipline Risk: ${disciplineDropRisk ? "Drop" : "Stable"}`;
+        toneBadge.textContent = `Message Style: ${toSimpleTone(coaching.tone)}`;
+
+        let adviceText = String(coaching.nudge || "No advice returned.");
+        adviceText = adviceText.replace(/main pattern:\s*no strong risky pattern/ig, "Your spending is currently aligned with your goals. No behavioral triggers detected.");
+        adviceText = adviceText.replace(/no strong risky pattern/ig, "No behavioral triggers detected");
+
+        const insightText = String(coaching.insight || "").trim();
+        if (insightText) {
+          metricExplainBox.innerHTML = `<p style="margin: 0; line-height: 1.5;">${escapeHtml(insightText)}</p>`;
+        } else {
+          metricExplainBox.innerHTML = buildMetricExplanation(
+            report,
+            data.raw_ml_data || {},
+            true,
+          );
+        }
+
+        const frictionRequired = Boolean(coaching.friction_required) && Boolean(state.lastAdviceTransactionId);
+        if (frictionRequired) {
+          waitChallengeBtn.textContent = coaching.friction_cta || "Accept 24-Hour Challenge";
+          waitChallengeBtn.classList.remove("hidden");
+          waitChallengeBtn.disabled = false;
+          adviceBtn.classList.add("btn-deemphasized");
+          setStatus(challengeStatus, "High-risk moment. Accept the 24-hour challenge before proceeding.");
+        } else {
+          resetChallengeUi();
+        }
+
+        rawBox.textContent = JSON.stringify(data.raw_ml_data || {}, null, 2);
+
+        await loadHistory(state.historyScope);
+        setStatus(portalStatus, "Transaction saved and instant advice is ready.");
+      } catch (error) {
+        setStatus(portalStatus, `Analyze failed: ${error.message}`, true);
+      }
+    }
+
+    async function startWaitChallenge() {
+      if (!state.userId) return;
+      if (!state.lastAdviceTransactionId) {
+        setStatus(challengeStatus, "Get instant advice first so a challenge can be linked to that transaction.", true);
+        return;
+      }
+
+      try {
+        waitChallengeBtn.disabled = true;
+        setStatus(challengeStatus, "Starting your 24-hour challenge...");
+
+        const response = await fetch("/api/v1/predict/challenges/wait-24h", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user_id: state.userId,
+            transaction_id: state.lastAdviceTransactionId
+          })
+        });
+        if (!response.ok) throw new Error(await response.text());
+
+        const data = await response.json();
+        const expires = new Date(data.expires_at).toLocaleString();
+
+        waitChallengeBtn.textContent = "Challenge Accepted";
+        setStatus(challengeStatus, `${data.message} Expires: ${expires}.`);
+      } catch (error) {
+        waitChallengeBtn.disabled = false;
+        setStatus(challengeStatus, `Challenge failed: ${error.message}`, true);
+      }
+    }
+
+    async function clearHistoryFromPortal() {
+      if (!state.userId) return;
+
+      const approved = window.confirm(
+        "Delete all your history for this account? This cannot be undone."
+      );
+      if (!approved) return;
+
+      try {
+        setStatus(portalStatus, "Deleting history...");
+
+        const response = await fetch(`/api/v1/portal/${state.userId}/history`, {
+          method: "DELETE"
+        });
+        if (!response.ok) throw new Error(await response.text());
+
+        const data = await response.json();
+
+        state.lastSavedFingerprint = null;
+        state.lastSavedTransactionId = null;
+        state.lastAdviceTransactionId = null;
+
+        resetChallengeUi();
+
+        riskBadge.textContent = "Risk Level: -";
+        personaBadge.textContent = "Spending Style: -";
+        biasBadge.textContent = "Behavior Trigger: -";
+        spiralBadge.textContent = "Discipline Risk: -";
+        toneBadge.textContent = "Message Style: -";
+
+        metricExplainBox.textContent = "No insight yet. Get instant advice to see why this spending pattern is happening.";
+        rawBox.textContent = "{}";
+
+        reportSummary.textContent = "No summary yet.";
+        generalNudgeBox.textContent = "No weekly advice yet.";
+
+        await loadHistory(state.historyScope);
+        setStatus(portalStatus, data.message || "History deleted successfully.");
+      } catch (error) {
+        setStatus(portalStatus, `Delete failed: ${error.message}`, true);
+      }
+    }
+
+    async function generateReport(scope = state.historyScope) {
+      const summaryScope = normalizeScope(scope);
+      if (!state.userId) {
+        setStatus(reportStatus, "Please login first to generate a spending summary.", true);
+        return;
+      }
+
+      const requestToken = ++state.reportRequestToken;
+
+      try {
+        const scopeLabel = getSummaryScopeLabel(summaryScope);
+        setStatus(reportStatus, `Generating ${scopeLabel.toLowerCase()} summary...`);
+
+        setStatus(portalStatus, `Generating ${scopeLabel.toLowerCase()} spending summary (this can take a few seconds)...`);
+        const response = await fetch(
+          `/api/v1/portal/${state.userId}/report?scope=${encodeURIComponent(summaryScope)}`,
+          { method: "POST" }
+        );
+        if (!response.ok) throw new Error(await response.text());
+
+        const data = await response.json();
+        if (requestToken !== state.reportRequestToken) return;
+
+        const s = data.summary || {};
+        const simplePattern = toSimplePattern(s.dominant_bias);
+        const simpleStyle = toSimpleStyle(s.last_persona);
+        const riskDirection = toSimpleRiskDirection(s.risk_trend);
+        const topCategories = (s.top_categories || []).map((x) => toSimpleWords(x)).join(", ") || "-";
+        const spendLabel = summaryScope === "today"
+          ? "Present Day Spend"
+          : (summaryScope === "week" ? "Past Week Spend" : "All-Time Spend");
+
+        reportSummary.innerHTML = `
+          <div>Summary View: <strong>${scopeLabel}</strong></div>
+          <div>Total Transactions: <strong>${s.total_transactions}</strong></div>
+          <div>Total Spend: <strong>${toMoney(s.total_spend)}</strong></div>
+          <div>Average Transaction: <strong>${toMoney(s.average_transaction)}</strong></div>
+          <div>${spendLabel}: <strong>${toMoney(s.recent_30d_spend)}</strong></div>
+          <div>Risk Direction: <strong>${riskDirection}</strong></div>
+          <div>Top Behavior Trigger: <strong>${simplePattern}</strong></div>
+          <div>Top Categories: <strong>${topCategories}</strong></div>
+          <div>Current Spending Style: <strong>${simpleStyle}</strong></div>
+        `;
+
+        const weeklyAdvice = data.general_nudge || "No weekly advice returned.";
+        generalNudgeBox.innerHTML = `
+          <p style="margin: 0 0 8px;">${escapeHtml(weeklyAdvice)}</p>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--muted);">
+            <strong>Risk direction:</strong> ${escapeHtml(riskDirection)} |
+            <strong>Behavior trigger:</strong> ${escapeHtml(simplePattern)}
+          </p>
+        `;
+
+        setStatus(reportStatus, `${scopeLabel} summary refreshed at ${new Date().toLocaleTimeString()}.`);
+        setStatus(portalStatus, `${scopeLabel} spending summary is ready.`);
+      } catch (error) {
+        if (requestToken !== state.reportRequestToken) return;
+        setStatus(reportStatus, `Summary failed: ${error.message}`, true);
+        setStatus(portalStatus, `Report failed: ${error.message}`, true);
+      }
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", login);
+    document.getElementById("signupBtn").addEventListener("click", signup);
+    adviceBtn.addEventListener("click", getInstantAdvice);
+    saveOnlyBtn.addEventListener("click", saveTransaction);
+    allHistoryBtn.addEventListener("click", () => switchScopeAndRefresh("all"));
+    weekHistoryBtn.addEventListener("click", () => switchScopeAndRefresh("week"));
+    todayHistoryBtn.addEventListener("click", () => switchScopeAndRefresh("today"));
+    clearHistoryBtn.addEventListener("click", clearHistoryFromPortal);
+    waitChallengeBtn.addEventListener("click", startWaitChallenge);
+    setDefaultTransactionDateTime();
+    updateHistoryScopeButtons();
+    initializePortalFromQuery();
+  </script>
+</body>
+</html>

@@ -8,7 +8,10 @@ from app.models.database_models import (
     Prediction,
     BiasDetection,
     FinancialDisciplineScore,
-    SpendingPersona
+    SpendingPersona,
+    ProcessedTransaction,
+    NudgeLog,
+    FrictionChallenge,
 )
 
 __all__ = [
@@ -17,5 +20,8 @@ __all__ = [
     "Prediction",
     "BiasDetection",
     "FinancialDisciplineScore",
-    "SpendingPersona"
+    "SpendingPersona",
+    "ProcessedTransaction",
+    "NudgeLog",
+    "FrictionChallenge",
 ]

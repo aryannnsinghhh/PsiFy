@@ -29,7 +29,7 @@ class Settings(BaseSettings):
     
     # Gemini API (Minimal Usage)
     GEMINI_API_KEY: str = Field(default="", env="GEMINI_API_KEY")
-    GEMINI_MODEL: str = Field(default="gemini-pro", env="GEMINI_MODEL")
+    GEMINI_MODEL: str = Field(default="gemini-1.5-flash", env="GEMINI_MODEL")
     
     # Data Collection APIs
     ALPHA_VANTAGE_API_KEY: str = Field(default="", env="ALPHA_VANTAGE_API_KEY")

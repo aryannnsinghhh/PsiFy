@@ -1,34 +1,15 @@
-# PsyFi - Intelligent Behavioral Finance Coach
+# PsyFi - AI-Powered Behavioral Finance Coach
 
-PsyFi is a behavioral finance platform that combines machine learning models with lightweight AI explanations to detect risky spending behavior, identify bias patterns, and support better financial discipline.
+PsyFi is a behavioral-finance project that combines ML inference and Gemini-supported coaching text to detect risky spending patterns, explain likely bias triggers, and suggest interventions like a 24-hour challenge.
 
 ## Current Status (April 2026)
 
-- Core data pipeline is implemented: collection/generation, cleaning, feature engineering.
-- Classical ML training pipeline is implemented (6 models).
-- Hybrid sequence model pipeline is implemented (Spiral LSTM training and threshold tuning).
-- FastAPI service is running with health endpoints and docs.
-- Prediction routers/services are scaffolded but not yet implemented.
-
-## Core ML Capabilities
-
-### Classical Models
-1. Spending persona classifier
-2. Overspending risk predictor
-3. Anomaly detector
-4. Trend analyzer
-5. Bias pattern detector
-6. Financial discipline risk scorer
-
-### Sequence Model
-7. Hybrid Spiral LSTM for spending spiral risk detection
-
-### Behavioral Signals Used
-- Loss aversion
-- Present bias
-- Mental accounting
-- Anchoring bias
-- Confirmation bias
+- FastAPI backend is implemented and running with working API routes.
+- Transaction save + behavioral analysis flow is implemented.
+- Portal flow is implemented: signup, login, history, summary report, delete/clear history.
+- Friction challenge flow is implemented (wait-24h challenge lifecycle and scoring bonus).
+- Gemini coaching integration is implemented with local fallback when API is unavailable.
+- Demo frontend pages are implemented and served by backend routes under `/demo/*`.
 
 ## Technology Stack
 
@@ -36,18 +17,24 @@ PsyFi is a behavioral finance platform that combines machine learning models wit
 - FastAPI
 - SQLAlchemy
 - SQLite
+- Pydantic
 
 ### Machine Learning
-- pandas, numpy, scikit-learn, imbalanced-learn
-- PyTorch (hybrid LSTM)
-- joblib
+- scikit-learn specialist models
+- PyTorch hybrid Spiral LSTM
+- pandas, numpy, scipy, joblib
 
-### Data and Utilities
-- requests, kaggle, faker
-- loguru
+### AI Support Layer
+- Google GenAI SDK (`google-genai`)
 
-### AI (Support Layer)
-- Google Gemini API (text explanation only)
+## Key Features
+
+- Real-time transaction behavioral analysis
+- Persona + bias-oriented nudging
+- Psychological insight text generation
+- 24-hour challenge intervention for high-risk behavior
+- Personalized spending summary reports (`all`, `week`, `today`)
+- Transaction history filters and deletion controls
 
 ## Project Structure
 
@@ -57,33 +44,38 @@ PsyFi/
 |   |-- main.py
 |   |-- config.py
 |   |-- database.py
+|   |-- api/
+|   |   `-- v1/
+|   |       |-- predict.py
+|   |       `-- portal.py
+|   |-- services/
+|   |   |-- inference_engine.py
+|   |   |-- gemini_coach.py
+|   |   |-- challenge_service.py
+|   |   `-- report_service.py
+|   |-- schemas/
+|   |   |-- predict.py
+|   |   `-- portal.py
 |   |-- models/
-|   |   |-- database_models.py
-|   |-- routers/              # currently empty scaffold
-|   |-- services/             # currently empty scaffold
-|   `-- schemas/              # currently empty scaffold
-|-- data/
-|   |-- raw/
-|   |-- processed/
-|   `-- demo/
-|-- ml_models/
-|   |-- training/
-|   |   `-- hybrid_lstm.py
-|   |-- saved_models/
-|   |-- evaluation/
-|   `-- preprocessing/
+|   |   `-- database_models.py
+|   `-- static/
+|       |-- index.html
+|       |-- login.html
+|       `-- signup.html
 |-- scripts/
 |   |-- init_database.py
-|   |-- data_collection.py
 |   |-- download_datasets.py
+|   |-- data_collection.py
 |   |-- synthetic_data.py
 |   |-- data_cleaning.py
 |   |-- train_models.py
 |   `-- train_spiral_lstm.py
+|-- ml_models/
+|   |-- training/
+|   `-- saved_models/
+|-- data/
 |-- requirements.txt
 |-- .env.example
-|-- CHANGES.md
-|-- PROJECT_UNDERSTANDING.md
 `-- README.md
 ```
 
@@ -92,11 +84,11 @@ PsyFi/
 ### Prerequisites
 - Python 3.9+
 - pip
-- 8 GB RAM recommended
+- 8 GB RAM recommended for local training
 
 ### Installation
 
-1. Navigate to project
+1. Open project folder
 
 ```powershell
 cd c:\Users\batma\OneDrive\Desktop\PsyFi
@@ -122,101 +114,103 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
+Recommended `.env` values for Gemini integration:
+
+```env
+GEMINI_API_KEY=your_key_here
+GEMINI_MODEL=gemini-1.5-flash
+```
+
 5. Initialize database
 
 ```powershell
 python scripts\init_database.py
 ```
 
-## Data Preparation and Training
+## Model Training (If Artifacts Are Missing)
 
-Run these steps in order after environment setup.
-
-1. Optional: auto-download missing public datasets
+The inference engine expects model artifacts in `ml_models/saved_models/`.
+If missing, run:
 
 ```powershell
 python scripts\download_datasets.py
-```
-
-2. Optional: inspect configured datasets
-
-```powershell
 python scripts\data_collection.py
-```
-
-3. Generate synthetic data
-
-```powershell
 python scripts\synthetic_data.py
-```
-
-4. Clean and unify datasets
-
-```powershell
 python scripts\data_cleaning.py
-```
-
-5. Train classical models
-
-```powershell
 python scripts\train_models.py
-```
-
-6. Train/tune Spiral LSTM
-
-```powershell
 python scripts\train_spiral_lstm.py
 ```
 
-## Saved Model Artifacts
-
-Training generates artifacts in ml_models/saved_models, including:
-
-- persona_classifier.joblib
-- overspending_predictor.joblib
-- anomaly_detector.joblib
-- trend_analyzer.joblib
-- bias_detector.joblib
-- discipline_scorer.joblib
-- spiral_lstm.pt
-- spiral_lstm_meta.joblib
-- training_metrics.json
-- spiral_lstm_metrics.json
-
-## Run the API
+## Run the Application
 
 ```powershell
 uvicorn app.main:app --reload
 ```
 
-Available endpoints:
+### Backend URLs
 
-- http://localhost:8000/
-- http://localhost:8000/health
-- http://localhost:8000/docs
-- http://localhost:8000/redoc
+- `http://127.0.0.1:8000/`
+- `http://127.0.0.1:8000/health`
+- `http://127.0.0.1:8000/docs`
+- `http://127.0.0.1:8000/redoc`
+
+### Demo Frontend URLs (served by FastAPI)
+
+- `http://127.0.0.1:8000/demo`
+- `http://127.0.0.1:8000/demo/portal`
+- `http://127.0.0.1:8000/demo/login`
+- `http://127.0.0.1:8000/demo/signup`
+
+## API Route Summary
+
+### Predict API (`/api/v1/predict`)
+
+- `POST /save` - save transaction only
+- `POST /analyze` - run behavioral analysis + coaching response
+- `POST /challenges/wait-24h` - create/retrieve wait-24h challenge
+
+### Portal API (`/api/v1/portal`)
+
+- `POST /signup` - create user account
+- `POST /login` - login user
+- `GET /{user_id}/history?scope=all|week|today` - fetch transaction history
+- `DELETE /{user_id}/history` - clear full history and linked records
+- `DELETE /{user_id}/history/{transaction_id}` - delete one transaction and linked records
+- `POST /{user_id}/report?scope=all|week|today` - generate personalized summary + general nudge
+
+## Gemini Behavior
+
+- Gemini text generation is used for coaching and summary nudges.
+- If Gemini is unavailable or key/model fails, PsyFi returns deterministic fallback text.
+- Runtime model normalization is handled in service code for availability-safe calls.
 
 ## Testing
 
-No committed tests directory is currently present in this workspace.
+No committed `tests/` directory is present yet.
 
-- Running pytest now will report no discovered tests.
-- Add tests under a tests/ folder before using coverage gates in CI.
+- Running `pytest` currently may return no discovered tests.
+- Add test files under `tests/` before enabling CI coverage gates.
 
 ## Troubleshooting
 
-If you get ModuleNotFoundError for fastapi, uvicorn, faker, or kaggle:
-
-```powershell
-python -m pip install -r requirements.txt
-python -c "import fastapi, uvicorn, faker, kaggle; print('deps_ok')"
-```
-
-If PowerShell blocks activation scripts, run PowerShell as admin once:
+### PowerShell script execution blocked
 
 ```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
+
+### Dependency import errors
+
+```powershell
+python -m pip install -r requirements.txt
+python -c "import fastapi, uvicorn, sklearn, torch, google.genai; print('deps_ok')"
+```
+
+### Route confusion (`/demo/*` returns 404 on static server)
+
+- Run pwsh command: C:/Users/batma/anaconda3/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+- `/demo/*` routes are backend routes and require FastAPI on port 8000.
+- If you run a separate static server (for example on 5173), open static files directly such as `/index.html`, `/login.html`, and `/signup.html`.
 
 ## License
 
@@ -224,4 +218,4 @@ Academic project for educational purposes.
 
 ## Contributors
 
-Project developed by Aryan and team.
+Project developed by the PsyFi team.

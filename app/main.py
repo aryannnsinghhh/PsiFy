@@ -3,14 +3,19 @@ PsyFi - AI-Powered Behavioral Finance Coach
 Main Application Entry Point
 """
 
+from pathlib import Path
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from loguru import logger
 import sys
 
 from app.config import settings
 from app.database import engine, Base
+from app.api.v1.predict import router as predict_router
+from app.api.v1.portal import router as portal_router
 
 # Configure logging
 logger.remove()
@@ -46,6 +51,11 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Serve static assets and demo frontend.
+STATIC_DIR = Path(__file__).resolve().parent / "static"
+if STATIC_DIR.exists():
+    app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 
 @app.on_event("startup")
@@ -85,12 +95,45 @@ async def health_check():
     }
 
 
-# Import and include routers (will be created in Phase 5)
-# from app.routers import users, transactions, predictions, coaching
-# app.include_router(users.router, prefix="/api/v1/users", tags=["Users"])
-# app.include_router(transactions.router, prefix="/api/v1/transactions", tags=["Transactions"])
-# app.include_router(predictions.router, prefix="/api/v1/predictions", tags=["Predictions"])
-# app.include_router(coaching.router, prefix="/api/v1/coaching", tags=["AI Coaching"])
+@app.get("/demo", include_in_schema=False)
+async def demo_page():
+    """Serve demo portal page."""
+    demo_file = STATIC_DIR / "index.html"
+    if not demo_file.exists():
+        return JSONResponse(status_code=404, content={"error": "Demo page not found"})
+    return FileResponse(demo_file)
+
+
+@app.get("/demo/portal", include_in_schema=False)
+async def demo_portal_page():
+    """Serve demo portal page (explicit route)."""
+    demo_file = STATIC_DIR / "index.html"
+    if not demo_file.exists():
+        return JSONResponse(status_code=404, content={"error": "Demo page not found"})
+    return FileResponse(demo_file)
+
+
+@app.get("/demo/login", include_in_schema=False)
+async def demo_login_page():
+    """Serve standalone login page."""
+    demo_file = STATIC_DIR / "login.html"
+    if not demo_file.exists():
+        return JSONResponse(status_code=404, content={"error": "Login page not found"})
+    return FileResponse(demo_file)
+
+
+@app.get("/demo/signup", include_in_schema=False)
+async def demo_signup_page():
+    """Serve standalone sign-up page."""
+    demo_file = STATIC_DIR / "signup.html"
+    if not demo_file.exists():
+        return JSONResponse(status_code=404, content={"error": "Signup page not found"})
+    return FileResponse(demo_file)
+
+
+# API routers
+app.include_router(predict_router)
+app.include_router(portal_router)
 
 
 @app.exception_handler(Exception)

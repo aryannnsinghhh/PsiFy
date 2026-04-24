@@ -28,7 +28,7 @@ matplotlib==3.8.2
 seaborn==0.13.1
 
 # AI Integration (Minimal)
-google-generativeai==0.3.2
+google-genai==1.73.0
 
 # Data Collection
 requests==2.31.0

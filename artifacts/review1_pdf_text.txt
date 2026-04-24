@@ -1,0 +1,300 @@
+PDF: PsyFi-Intelligent-Behavioral-Finance-Coach.pdf
+TOTAL_PAGES: 11
+
+===== PAGE 1 =====
+PsyFi: Intelligent Behavioral 
+Finance Coach
+An AI system designed to predict overspending and provide guided 
+financial behavioural interventions. Leveraging Machine Learning and 
+Generative AI, PsyFi offers personalised nudges, serving as a pivotal 
+final-year Computer Science and Engineering project.
+Aryan Kumar Singh, 22BCE0369
+Dr . Ramesh C
+
+===== PAGE 2 =====
+Financial Wellness Crisis & PsyFi Solution
+The Problem
+78%
+No Emergency Fund
+Indians lack financial safety net
+3-5%
+Annual Income Lost
+Due to behavioral biases
+42%
+Debt Increase
+Household debt over 5 years
+Apps track spending but don't understand WHY users overspend. Generic advice fails, and there's no intervention.
+PsyFi Solution
+6 ML models analyze 92,000+ transactions with 93-100% accuracy. Real-time bias detection with personalized nudges for 
+young professionals aged 22-35.
+Tech Stack: Python | FastAPI | scikit-learn | Gemini | SQLite
+
+===== PAGE 3 =====
+Problem Statement & Research Objectives
+"Individuals make poor financial decisions due to unconscious behavioral biases, leading to overspending and financial 
+stress."
+Awareness Gap
+Users unaware of biases
+No Early Warning
+Detect issues before 
+crisis
+Generic Advice
+One-size-fits-all fails
+No Intervention
+Missing real-time nudges
+01
+Classify Personas
+5 types: Impulsive, Cautious, Balanced, 
+Social, Budget-conscious
+02
+Predict Risk
+Early overspending detection
+03
+Detect Biases
+Loss aversion, Present bias, Mental 
+accounting, Anchoring
+04
+AI Nudges
+Personalized interventions
+05
+Track Discipline
+0-100 score monitoring
+
+===== PAGE 4 =====
+Proposed System Overview
+Input Layer
+User Transactions: Amount, 
+Category, Merchant, Time, Location, 
+Payment Method
+Processing Layer
+Feature Engineering: 36 
+parameters extracted
+6 ML Models: Random Forest, 
+Gradient Boosting, Isolation Forest, 
+Logistic Regression
+Output Layer
+Spending Persona Classification | 
+Overspending Risk Alerts | Bias 
+Detection Reports | AI-Generated 
+Nudges | Financial Discipline Score 
+(0-100)
+Technology Stack: Python 3.11 | FastAPI 0.109 | scikit-learn 1.4 | Google Gemini API | SQLite
+
+===== PAGE 5 =====
+Tech Requirements & Dataset Insights
+40.5
+37.9
+21.6
+Bank Marketing
+Credit Card
+Synthetic
+HARDWARE
+Development:
+CPU: Intel i5 (4 cores)
+RAM: 8GB DDR4
+Storage: 5GB SSD
+GPU: Not required
+Production:
+CPU: 2 vCPUs
+RAM: 4GB
+Storage: 2GB
+SOFTWARE
+Core:
+Python 3.11
+FastAPI 0.109.0
+scikit-learn 1.4.0
+SQLite 3.x
+Key Libraries:
+pandas, numpy
+Google Gemini API
+Kaggle API
+Kaggle Credit Card Fraud Detection 
+Dataset -
+kaggle.com/datasets/kartik2112/fraud-
+detection
+Size: 24.3M transactions
+UCI Bank Marketing Dataset -
+archive.ics.uci.edu/ml/datasets/ban
+k+marketing  
+Size: 45,211 records
+Synthetic Generated 
+Data -
+Tool: Python Faker library 
+Size: 20,000 custom 
+transactions
+
+===== PAGE 6 =====
+System Architecture Diagram
+1. Data Collection & Ingestion
+This initial phase focuses on acquiring financial 
+transaction data. It involves selecting, validating, and 
+merging information from key sources. This ensures a 
+rich and varied data for analysis.
+2. Data Transformation & Feature 
+Engineering
+Raw data undergoes a robust Extract, Transform, Load 
+(ETL) process here. Key steps include data cleaning, 
+normalization, and the engineering of 36 distinct 
+features crucial for enhancing model performance.
+3. Model Training & Prediction Engine
+The core of the system comprises a sophisticated 
+prediction engine leveraging six specialized ML 
+models. These models produce actionable insights and 
+predictions that feed into the subsequent stages.
+4. API Integration & AI Enhancement
+This final section integrates the backend services via a 
+FastAPI framework. It includes integration with 
+Google Gemini AI for generating personalized 
+financial nudges and advice. All processed insights 
+and AI-enhanced recommendations are then delivered 
+as user-facing outputs.
+
+===== PAGE 7 =====
+System Modules Overview
+MODULE 1: DATA PIPELINE
+Multi-source data collection (Kaggle, UCI, Synthetic)
+Feature engineering (36 parameters)
+Data validation & cleaning
+MODULE 2: ML MODEL ENGINE
+6 specialized models:
+(Persona, Risk, Anomaly, Trend, Bias, Discipline)
+Training pipeline
+Model persistence & versioning
+MODULE 3: API & BACKEND
+FastAPI REST endpoints
+AI integration for generating nudges
+Database operations (SQLite, 6 tables)
+MODULE 4: USER INTERFACE
+Transaction input forms
+Dashboard visualizations
+Real-time predictions & alerts
+
+===== PAGE 8 =====
+Data Pipeline 
+DATA SOURCES
+Synthetic Dataset 
+(Faker)
+20,000 transactions
+Features: Real patterns 
+Behavioral biases
+UCI Bank 
+Marketing Dataset
+37,434 transactions
+Features: Age, Balance, 
+Campaign, Contact
+Kaggle Credit Card Dataset
+35,000 transactions
+Features: Amount, Category, Merchant, Time
+Combined Dataset: 92,434 rows
+OUTPUT STATISTICS
+Total Rows: 92,434
+Total Columns: 36 features
+Memory Size: 80 MB
+File Size: 21.25 MB (CSV)
+Date Range: 2002-2026
+Total Transaction Amount: $9,674,806
+Average per Transaction: $104.67
+Data quality highlight: Our robust data pipeline ensures 
+clean and validated data for all downstream processes, 
+evidenced by zero missing values.
+FEATURE ENGINEERING PROCESS
+TIME PATTERNS
+hour_of_day
+day_of_week
+month
+is_weekend
+is_evening
+is_business_hour
+BEHA VIORAL RATIOS
+weekend_ratio
+essential_spending_ratio
+impulse_purchase_ratio
+recurring_payment_ratio
+STATISTICAL 
+INDICATORS
+z_score
+category_z_score
+merchant_z_score
+amount_percentile
+user_amount_rank
+AGGREGATES & TRENDS
+user_avg_amount
+category_avg_amount
+merchant_avg_amount
+rolling_30day_avg
+days_since_last_transaction
+transaction_velocity
+
+===== PAGE 9 =====
+ML Models (Part 1)
+Total Dataset: 92,434 rows | 36 features | 80 MB 
+Persona Classifier
+Algorithm: Random Forest
+Accuracy: 93.58%
+Classifies 5 personas: Impulsive, 
+Cautious, Balanced, Social, Budget-
+conscious
+Overspending Predictor
+Algorithm: Gradient Boosting
+Accuracy: 99.52%
+Predicts High/Low risk before budget 
+violation
+Anomaly Detector
+Algorithm: Isolation Forest
+Detection: 2.00% (1,849 flagged)
+Flags Normal/Anomaly transactions
+
+===== PAGE 10 =====
+ML Models (Part 2) & API Integration
+Trend Analyzer
+Algorithm: Logistic 
+Regression
+Accuracy: 75.66%
+Predicts next month 
+spending 
+increase/decrease
+Bias Detector
+Algorithm: Random 
+Forest
+Accuracy: 100%
+Detects Mental 
+accounting (34.8%), 
+Present bias (9.7%), 
+Anchoring (19%)
+Discipline Scorer
+Algorithm: RF Regressor           R²: 99.90%
+0-100 score: Essential 30pts + Impulse 25pts + 
+Recurring 20pts + Anomaly 15pts + Weekend 10pts
+POST /api/v1/transactions
+GET /api/v1/predict/persona
+GET /api/v1/detect/anomaly
+GET /api/v1/predict/risk
+GET /api/v1/detect/bias
+GET /api/v1/score/discipline
+GET /api/v1/analyze/trends
+FastAPI Backend
+Auto docs (Swagger) | CORS enabled
+Gemini AI Integration
+Generates personalized nudges:
+"You spent $250 on entertainment this weekend, 40% 
+above usual..."
+
+===== PAGE 11 =====
+Implementation Status (45% Complete)
+Module Component Status Details
+Module 1: DATA PIPELINE Data Collection Complete 92,434 transactions from 3 sources
+Feature Engineering Complete 36 parameters extracted
+Data Cleaning Complete Unified dataset created
+Module 2: ML MODELS Model Selection Complete 6 algorithms identified
+Model Training Complete All 6 models trained
+Model Storage Complete Saved as .joblib files (16.5 MB)
+Module 3: BACKEND Database Schema Complete 6 tables designed (SQLite)
+FastAPI Setup Complete Backend structure configured
+API Endpoints In Progress 30% - Structure defined
+Gemini AI Integration Pending 0% - Not started
+Module 4: FRONTEND Dashboard UI Pending 0% - Not started
+Visualizations Pending 0% - Not started
+User Forms Pending 0% - Not started
+TESTING & QA Unit Tests Pending 0% - Not started
+Integration Tests Pending 0% - Not started
+OVERALL: 45% Implementation Complete

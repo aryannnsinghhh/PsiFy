@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PsyFi Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #142122;
+      --muted: #567072;
+      --line: #d4e1df;
+      --paper: #ffffffd9;
+      --bg-a: #f7efe2;
+      --bg-b: #dcefe8;
+      --brand: #0f766e;
+      --accent: #f97316;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font-family: "Space Grotesk", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 500px at -5% -5%, #ffd9ba 0%, transparent 60%),
+        radial-gradient(1000px 480px at 105% 20%, #c7ece3 0%, transparent 55%),
+        linear-gradient(155deg, var(--bg-a), var(--bg-b));
+    }
+
+    .card {
+      width: min(520px, 100%);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 8px 28px #00271e14;
+      padding: 18px;
+      backdrop-filter: blur(6px);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin: 0 0 4px;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.94rem;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px #0f766e1f;
+    }
+
+    .actions {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button,
+    .btn-ghost {
+      border-radius: 10px;
+      font-weight: 700;
+      padding: 10px 14px;
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-ghost {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .status {
+      margin-top: 10px;
+      min-height: 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <section class="card">
+    <h1>Login to PsyFi</h1>
+    <p>Access your behavioral finance portal.</p>
+
+    <div class="grid">
+      <div>
+        <label for="username">Username</label>
+        <input id="username" placeholder="user_2048" />
+      </div>
+      <div>
+        <label for="email">Email (optional)</label>
+        <input id="email" placeholder="user@example.com" />
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" id="loginBtn" type="button">Login</button>
+      <a class="btn-ghost" href="/demo/signup">Go to Sign Up</a>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <script>
+    const statusEl = document.getElementById("status");
+
+    function setStatus(text, isError = false) {
+      statusEl.textContent = text;
+      statusEl.style.color = isError ? "#ef4444" : "#567072";
+    }
+
+    function prefillFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      const username = (params.get("username") || "").trim();
+      const email = (params.get("email") || "").trim();
+      if (username) document.getElementById("username").value = username;
+      if (email) document.getElementById("email").value = email;
+    }
+
+    async function login() {
+      try {
+        const username = document.getElementById("username").value.trim();
+        const email = document.getElementById("email").value.trim();
+
+        if (!username) {
+          setStatus("Username is required.", true);
+          return;
+        }
+
+        setStatus("Signing in...");
+
+        const response = await fetch("/api/v1/portal/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, email: email || null })
+        });
+
+        if (!response.ok) throw new Error(await response.text());
+
+        const data = await response.json();
+        const portalUrl = `/demo/portal?user_id=${encodeURIComponent(data.user_id)}&username=${encodeURIComponent(data.username)}&email=${encodeURIComponent(data.email || "")}`;
+        window.location.href = portalUrl;
+      } catch (error) {
+        setStatus(`Login failed: ${error.message}`, true);
+      }
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", login);
+    prefillFromQuery();
+  </script>
+</body>
+</html>

@@ -1,7 +1,0 @@
-PsyFi Review2 deck auto-generated with current verified project status.
-Slides: 14
-Images embedded:
-- artifacts\aryan_input_form.png
-- artifacts\aryan_processing_flow.png
-- artifacts\aryan_output_full.png
-Key data values sourced from data/processed/metadata.json and ml_models/saved_models/training_metrics.json.
